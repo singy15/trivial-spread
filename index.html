@@ -1,94 +1,7 @@
 <html>
   <head>
     <meta charset="utf-8"/>
-
-
-    <style>
-      /*
-      @font-face {
-        font-family: 'mplus-1m';
-        src: url(font/mplus-1p-regular.ttf) format('truetype');
-      }
-      */
-    
-      /*
-      html, input, button {
-        font-size: x-small;
-        font-family: 'mplus-1m';
-      }
-      */
-      
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        background-color: #fff;
-      }
-
-      td {
-        position: relative;
-        border: solid 1px #BBB;
-        width: 100px;
-        height: 10px;
-        user-select: none;
-        overflow: hidden;
-      }
-
-      td.double::after {
-        content: "";
-        position: absolute;
-        top: -1px;
-        bottom: -1px;
-        left: -1px;
-        right: -1px;
-        border: solid 3px #4682b4;
-        user-select: none;
-        z-index: -1;
-      }
-
-      input {
-        z-index: 100;
-        outline: none;
-        border: none;
-        padding: 0px;
-        margin: 0px;
-      }
-
-      table {
-        border-collapse: collapse;
-      }
-
-      textarea {
-        position: relative;
-        display: block;
-        outline: none;
-        border: none;
-        resize: none;
-        cursor: inherit;
-        /*background-color: #EEE;*/
-        line-height: 1.0;
-        overflow: hidden;
-      }
-
-      textarea.double::after {
-        content: "";
-        position: absolute;
-        top: -1px;
-        bottom: -1px;
-        left: -1px;
-        right: -1px;
-        border: solid 3px #4682b4;
-        user-select: none;
-        z-index: -1;
-      }
-
-      textarea.inputarea {
-        caret-color: transparent;
-        opacity: 0.0;
-      }
-    </style>
+    <link rel="stylesheet" href="./style.css">
   </head>
   <body>
     <div id="app">
@@ -125,10 +38,10 @@
             <!-- :readonly="(editing && editing.row === irow && editing.col === icol)? null : 'true'"  -->
             <!-- @select="onSelect(cell, irow, icol, $event)" -->
             <!-- v-model="data[irow][icol]" -->
-            <span :style="displayStyle(irow, icol)">{{ cell }}</span>
+            <!-- :class="(this.isEditing(irow,icol))? 'double' : ''" -->
+            <span :style="displayStyle(irow, icol)" v-if="!isEditing(irow,icol)">{{ cell }}</span>
             <textarea 
               ref="textarea"
-              :class="(this.isEditing(irow,icol))? 'double' : ''"
               @mousedown="eventMousedown(cell, irow, icol, $event)"
               @keydown="eventKeydown(cell, irow, icol, $event)"
               :style="textareaStyle(irow, icol)"

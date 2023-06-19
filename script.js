@@ -132,10 +132,12 @@ let app = createApp({
         if(this.isEditing(irow,icol)) {
           style.caretColor = "#000";
           style.cursor = "text";
+          style.backgroundColor = "transparent";
           style.opacity = 1.0;
         } else {
           style.caretColor = "transparent";
           style.cursor = "default";
+          style.backgroundColor = "transparent";
           style.opacity = 0.0;
         }
 
