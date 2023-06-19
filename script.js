@@ -309,6 +309,10 @@ let app = createApp({
             this.appendRow();
           }
 
+          if(event.keyCode === 13 && event.shiftKey === false && event.ctrlKey === false) {
+            this.moveCursor(1,0,false);
+          }
+
           event.preventDefault();
         }
       },
@@ -387,7 +391,10 @@ let app = createApp({
           this.rangeRow = irow;
           this.rangeCol = icol;
         }
-        this.textarea(irow,icol).focus();
+        let textarea = this.textarea(irow,icol);
+        if(textarea) {
+          textarea.focus();
+        }
       },
       moveCursor(row,col, areaSelecting = false) {
         let nrow = this.row + row;
