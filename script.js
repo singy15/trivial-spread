@@ -300,6 +300,11 @@ let app = createApp({
             this.moveCursor(1,0, event.shiftKey);
           }
 
+          if(event.keyCode === 13 && event.shiftKey === false && event.ctrlKey === false
+            && this.row === (this.countRows - 1)) {
+            this.appendRow();
+          }
+
           event.preventDefault();
         }
       },
