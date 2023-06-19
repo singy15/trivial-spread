@@ -1,0 +1,91 @@
+/*
+@font-face {
+  font-family: 'mplus-1m';
+  src: url(font/mplus-1p-regular.ttf) format('truetype');
+}
+*/
+
+/*
+html, input, button {
+  font-size: x-small;
+  font-family: 'mplus-1m';
+}
+*/
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fff;
+}
+
+td {
+  position: relative;
+  border: solid 1px #BBB;
+  width: 100px;
+  height: 10px;
+  user-select: none;
+  overflow: hidden;
+}
+
+td.double::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  right: -1px;
+  border: solid 3px #4682b4;
+  user-select: none;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+input {
+  z-index: 100;
+  outline: none;
+  border: none;
+  padding: 0px;
+  margin: 0px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+textarea {
+  position: relative;
+  display: block;
+  outline: none;
+  border: none;
+  resize: none;
+  cursor: inherit;
+  /*background-color: #EEE;*/
+  line-height: 1.0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+/*
+textarea.double::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  right: -1px;
+  border: solid 3px #4682b4;
+  user-select: none;
+  z-index: -1;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+*/
+
+textarea.inputarea {
+  caret-color: transparent;
+  opacity: 0.0;
+}
