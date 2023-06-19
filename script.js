@@ -36,7 +36,7 @@ let app = createApp({
     },
     computed: { 
       countRows() {
-        return this.defs.length - 1;
+        return this.data.length;
       },
       countColumns() {
         return this.defs[0].length - 1;
@@ -370,6 +370,8 @@ let app = createApp({
         }
       },
       selectCell(irow, icol, areaSelecting = false) {
+        if(irow < 0 || irow >= this.countRows 
+          || icol < 0 || icol >= this.countColumns) { return; }
         this.row = irow;
         this.col = icol;
         if(areaSelecting === false) {
@@ -408,7 +410,7 @@ let app = createApp({
       textarea(irow,icol) {
         return this.$refs.textarea[this.countColumns * irow + icol];
       },
-      insertRow(before) {
+      insertRow(before, data) {
         let defaultRowHeader = { height: 20, text: '' };
         let defaultData = {};
 
@@ -422,6 +424,9 @@ let app = createApp({
         this.data.splice(before, 0, [...(this.data[0].map(x => {
           return null;
         }))]);
+      },
+      appendRow(data) {
+        this.insertRow(this.data.length, data);
       },
       setJson(json) {
         this.data = [];

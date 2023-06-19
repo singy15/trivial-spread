@@ -7,52 +7,60 @@
     <div id="app">
       <table>
         <tr>
-          <td :style="cellStyle(-1, -1)" ><span style="display:inline-block; padding:2px; position:absolute; top:0px; left:0px; font-size:12px;">{{ defs[0][0].text }}</span></td>
-          <td v-for="(cell, icol) in defs[0].slice(1)" :style="cellStyle(-1, icol)" ><span style="display:inline-block; padding:2px; position:absolute; top:0px; left:0px; font-size:12px;">{{ defs[0][icol+1].text }}</span></td>
-        <tr>
-        <tr v-for="(row, irow) in data">
-          <td :style="cellStyle(irow, -1)" ><span style="display:inline-block; padding:2px; position:absolute; top:0px; left:0px; font-family:monospace;">{{ defs[irow+1][0].text }}</span></td>
-          <td v-for="(cell, icol) in row" 
-            :style="cellStyle(irow, icol)"
-            :class="cellClass(irow, icol)"
-            @click="eventClick(cell, irow, icol, $event)"
-            >
-            <!--
-            <input v-if="editing && editing.row === irow && editing.col === icol"
-              style="display:inline-block; width:100%; height:100%;"
-              v-model="data[irow][icol]"
-              @click.stop="window.console.log(1234)" />
-            -->
-
-            <!--
-            <textarea 
-              :style="textareaStyle(irow, icol)"
-              class="inputarea"
-              @keydown.enter="composite($event)"
-              @compositionend="compositeEnd($event)"
-              >{{ cell }}</textarea>
-            -->
-
-
-            <!-- @dblclick.prevent="onDblClick(cell, irow, icol, $event)" -->
-            <!-- :readonly="(editing && editing.row === irow && editing.col === icol)? null : 'true'"  -->
-            <!-- @select="onSelect(cell, irow, icol, $event)" -->
-            <!-- v-model="data[irow][icol]" -->
-            <!-- :class="(this.isEditing(irow,icol))? 'double' : ''" -->
-            <span :style="displayStyle(irow, icol)" v-if="!isEditing(irow,icol)">{{ cell }}</span>
-            <textarea 
-              ref="textarea"
-              @mousedown="eventMousedown(cell, irow, icol, $event)"
-              @keydown="eventKeydown(cell, irow, icol, $event)"
-              :style="textareaStyle(irow, icol)"
-              spellcheck="false"
-              :value="data[irow][icol]"
-              >{{ cell }}</textarea>
+          <!-- left top -->
+          <td :style="cellStyle(-1, -1)" >
+            <span style="display:inline-block; padding:2px; 
+                         position:absolute; top:0px; left:0px; font-size:12px;">
+              {{ defs[0][0].text }}
+            </span>
           </td>
-        </tr>
+          <!-- col header -->
+          <td v-for="(cell, icol) in defs[0].slice(1)" 
+              :style="cellStyle(-1, icol)" >
+              <span style="display:inline-block; padding:2px; 
+                           position:absolute; top:0px; left:0px; font-size:12px;">
+                {{ defs[0][icol+1].text }}
+              </span>
+          </td>
+          <tr>
+            <tr v-for="(row, irow) in data">
+              <!-- row header -->
+              <td :style="cellStyle(irow, -1)" >
+                <span style="display:inline-block; padding:2px; position:absolute; 
+                             top:0px; left:0px; font-family:monospace;">
+                  {{ defs[irow+1][0].text }}
+                </span>
+              </td>
+              <!-- data cells -->
+              <td v-for="(cell, icol) in row" 
+                  :style="cellStyle(irow, icol)"
+                  :class="cellClass(irow, icol)"
+                  @click="eventClick(cell, irow, icol, $event)"
+                  >
+
+                  <!-- @dblclick.prevent="onDblClick(cell, irow, icol, $event)" -->
+                <!-- :readonly="(editing && editing.row === irow && editing.col === icol)? null : 'true'"  -->
+                <!-- @select="onSelect(cell, irow, icol, $event)" -->
+                <!-- v-model="data[irow][icol]" -->
+                <!-- :class="(this.isEditing(irow,icol))? 'double' : ''" -->
+                <span :style="displayStyle(irow, icol)" 
+                     v-if="!isEditing(irow,icol)">
+                  {{ cell }}
+                </span>
+                <textarea 
+                     ref="textarea"
+                     @mousedown="eventMousedown(cell, irow, icol, $event)"
+                     @keydown="eventKeydown(cell, irow, icol, $event)"
+                     :style="textareaStyle(irow, icol)"
+                     spellcheck="false"
+                     :value="data[irow][icol]"
+                     >{{ cell }}</textarea>
+              </td>
+            </tr>
       </table>
     </div>
   </body>
   <script src="./vue.global.js"></script>
   <script src="./script.js"></script>
 </html>
+
