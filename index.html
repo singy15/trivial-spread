@@ -21,6 +21,15 @@
                            position:absolute; top:0px; left:0px; font-size:12px;">
                 {{ defs[0][icol+1].text }}
               </span>
+              <span style="display:inline-block; position:absolute; 
+                  right:0px; top:0px; width:5px; background-color:transparent;
+                  cursor:col-resize;"
+                    :style="{height:this.getDef(-1,-1).height.toString()+'px'}"
+                  draggable="true"
+                  @drag="eventDragVert(-1,icol,$event)"
+                  @dragstart="eventDragstartVert(-1,icol,$event)"
+                  @dragend="eventDragendVert(-1,icol,$event)"
+                  ></span>
           </td>
           <tr>
             <tr v-for="(row, irow) in data">
@@ -30,6 +39,15 @@
                              top:0px; left:0px; font-family:monospace;">
                   {{ defs[irow+1][0].text }}
                 </span>
+                <span style="display:inline-block; position:absolute; 
+                    left:0px; bottom:0px; height:5px; background-color:transparent;
+                    cursor:row-resize;"
+                      :style="{width:this.getDef(-1,-1).width.toString()+'px'}"
+                    draggable="true"
+                    @drag="eventDragHori(irow,-1,$event)"
+                    @dragstart="eventDragstartHori(irow,-1,$event)"
+                    @dragend="eventDragendHori(irow,-1,$event)"
+                    ></span>
               </td>
               <!-- data cells -->
               <td v-for="(cell, icol) in row" 

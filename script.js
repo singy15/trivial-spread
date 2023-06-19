@@ -32,6 +32,10 @@ let app = createApp({
           lockTextarea : false,
           valueBeforeEdit : null,
           typeBeforeEdit : null,
+          dragcell : null,
+          dragstart : null,
+          initSize : null,
+          dragend : null,
         };
     },
     computed: { 
@@ -459,7 +463,30 @@ let app = createApp({
           });
           return obj;
         });
-      }
+      },
+      signal(event, msg) {
+        console.log(msg, event);
+      },
+      eventDragstartVert(irow,icol,event) {
+        this.dragstart = { row: irow, col: icol, screenX: event.screenX, screenY: event.screenY };
+      },
+      eventDragVert(irow,icol,event) {
+      },
+      eventDragendVert(irow,icol,event) {
+        this.dragend = { row: irow, col: icol, screenX: event.screenX, screenY: event.screenY };
+        let diffX = this.dragend.screenX - this.dragstart.screenX;
+        this.getDef(-1, icol).width = this.getDef(-1, icol).width + diffX;
+      },
+      eventDragstartHori(irow,icol,event) {
+        this.dragstart = { row: irow, col: icol, screenX: event.screenX, screenY: event.screenY };
+      },
+      eventDragHori(irow,icol,event) {
+      },
+      eventDragendHori(irow,icol,event) {
+        this.dragend = { row: irow, col: icol, screenX: event.screenX, screenY: event.screenY };
+        let diffY = this.dragend.screenY - this.dragstart.screenY;
+        this.getDef(irow, -1).height = this.getDef(irow, -1).height + diffY;
+      },
     },
   mounted() { 
     // let data = [
