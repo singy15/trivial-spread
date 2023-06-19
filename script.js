@@ -126,7 +126,7 @@ let app = createApp({
           userSelect : "none",
           fontFamily: "inherit",
           fontSize: "12px",
-          lineHeight: (this.getDef(-1,icol).width).toString() + "px",
+          lineHeight: (this.getDef(irow,-1).height).toString() + "px",
         };
 
         if(this.isEditing(irow,icol)) {
