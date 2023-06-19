@@ -36,6 +36,8 @@ let app = createApp({
           dragstart : null,
           initSize : null,
           dragend : null,
+          clipboard : false,
+          clipboardContents : null,
         };
     },
     computed: { 
@@ -286,7 +288,8 @@ let app = createApp({
           return;
         } else if(this.editing != null) {
         } else if(this.editing == null) {
-          if([9,13,37,38,39,40,16].indexOf(event.keyCode) === (-1)) {
+          if([9,13,37,38,39,40,16,17].indexOf(event.keyCode) === (-1) 
+            && event.ctrlKey === false && event.altKey === false) {
             this.startEdit(irow,icol,true);
             return;
           }
@@ -311,6 +314,37 @@ let app = createApp({
 
           if(event.keyCode === 13 && event.shiftKey === false && event.ctrlKey === false) {
             this.moveCursor(1,0,false);
+          }
+
+          // Copy : Ctrl + C
+          if(event.keyCode === 67 && event.ctrlKey === true) {
+            this.clipboard = true;
+            this.clipboardContents = this.selectionData();
+          }
+
+          // Cut : Ctrl + X
+          if(event.keyCode === 88 && event.ctrlKey === true) {
+            this.clipboard = true;
+            this.clipboardContents = this.selectionData();
+            this.selection().map(x => {
+              this.setValue(x.row, x.col, null);
+            });
+          }
+
+          // Paste : Ctrl + V
+          if(event.keyCode === 86 && event.ctrlKey === true && this.clipboard) {
+            let d = this.clipboardContents;
+            if(d.length === 1 && d[0].length === 1) {
+              this.selection().map(x => {
+                this.setValue(x.row, x.col, d[0][0]);
+              });
+            } else {
+              for(let r = 0; r < d.length; r++) {
+                for(let c = 0; c < d[r].length; c++) {
+                  this.setValue(this.row + r, this.col + c, d[r][c]);
+                }
+              }
+            }
           }
 
           event.preventDefault();
@@ -422,6 +456,34 @@ let app = createApp({
         }
 
         return cells;
+      },
+      isValidCell(irow,icol) {
+        return (irow >= 0) && (irow < this.countRows) 
+          && (icol => 0) && (icol < this.countColumns);
+      },
+      setValue(irow,icol,val) {
+        if(this.isValidCell(irow,icol)) {
+          this.data[irow][icol] = val;
+        }
+      },
+      selectionData() {
+        let data = [];
+        if(this.rangeRow != null && this.rangeCol != null) {
+          let rRange = [this.row,this.rangeRow].sort();
+          let cRange = [this.col,this.rangeCol].sort();
+
+          for(let r = rRange[0]; r <= rRange[1]; r++) {
+            let row = [];
+            for(let c = cRange[0]; c <= cRange[1]; c++) {
+              row.push(this.data[r][c]);
+            }
+            data.push(row);
+          }
+        } else {
+          data = [[this.data[this.row][this.col]]];
+        } 
+
+        return data;
       },
       textarea(irow,icol) {
         return this.$refs.textarea[this.countColumns * irow + icol];
