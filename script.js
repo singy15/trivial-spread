@@ -38,6 +38,7 @@ let app = createApp({
           dragend : null,
           clipboard : false,
           clipboardContents : null,
+          rangeStart : null
         };
     },
     computed: { 
@@ -132,7 +133,7 @@ let app = createApp({
           userSelect : "none",
           fontFamily: "inherit",
           fontSize: "12px",
-          lineHeight: (this.getDef(irow,-1).height).toString() + "px",
+          lineHeight: "12px", //(this.getDef(irow,-1).height).toString() + "px",
         };
 
         if(this.isEditing(irow,icol)) {
@@ -556,6 +557,29 @@ let app = createApp({
         let diffY = this.dragend.screenY - this.dragstart.screenY;
         this.getDef(irow, -1).height = this.getDef(irow, -1).height + diffY;
       },
+      eventCellMousedown(event, irow, icol) {
+        console.log(event);
+        this.rangeStart = { row: irow, col: icol };
+      },
+      eventCellMousemove(event, irow, icol) {
+        console.log(event);
+        if(this.rangeStart) {
+          this.row = irow;
+          this.col = icol;
+          this.rangeRow = this.rangeStart.row;
+          this.rangeCol = this.rangeStart.col;
+        }
+      },
+      eventCellMouseup(event, irow, icol) {
+        console.log(event);
+        if(this.rangeStart) {
+          this.row = irow;
+          this.col = icol;
+          this.rangeRow = this.rangeStart.row;
+          this.rangeCol = this.rangeStart.col;
+          this.rangeStart = null;
+        }
+      }
     },
   mounted() { 
     // let data = [
