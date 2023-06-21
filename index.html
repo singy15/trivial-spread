@@ -5,10 +5,11 @@
   </head>
   <body>
     <div id="app">
-      <table>
+      <div style="width:800px;height:600px;overflow:scroll;">
+        <table :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }">
         <tr>
           <!-- left top -->
-          <td :style="cellStyle(-1, -1)" >
+          <td :style="cellStyle(-1, -1)" class="header row-header" style="z-index:10000;">
             <span style="display:inline-block; padding:2px; 
                          position:absolute; top:0px; left:0px; font-size:12px;">
               {{ defs[0][0].text }}
@@ -16,7 +17,7 @@
           </td>
           <!-- col header -->
           <td v-for="(cell, icol) in defs[0].slice(1)" 
-              :style="cellStyle(-1, icol)" >
+              :style="cellStyle(-1, icol)" class="header" >
               <span style="display:inline-block; padding:2px; 
                            position:absolute; top:0px; left:0px; font-size:12px;">
                 {{ defs[0][icol+1].text }}
@@ -34,7 +35,7 @@
           <tr>
             <tr v-for="(row, irow) in data">
               <!-- row header -->
-              <td :style="cellStyle(irow, -1)" >
+              <td :style="cellStyle(irow, -1)" class="row-header" >
                 <span style="display:inline-block; padding:2px; position:absolute; 
                              top:0px; left:0px; font-family:monospace;">
                   {{ defs[irow+1][0].text }}
@@ -76,6 +77,7 @@
               </td>
             </tr>
       </table>
+      </div>
     </div>
   </body>
   <script src="./vue.global.js"></script>

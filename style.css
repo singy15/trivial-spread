@@ -7,12 +7,15 @@ body {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
 }
 
 td {
   position: relative;
-  border: solid 1px #BBB;
+  border-right: solid 1px #BBB;
+  border-bottom: solid 1px #BBB;
   width: 100px;
   height: 10px;
   user-select: none;
@@ -32,6 +35,14 @@ td.double::after {
   pointer-events: none;
 }
 
+td:first-child {
+  border-left: solid 1px #BBB;
+}
+
+tr:first-child td {
+  border-top: solid 1px #BBB;
+}
+
 textarea {
   position: relative;
   display: block;
@@ -48,5 +59,17 @@ textarea {
 textarea.inputarea {
   caret-color: transparent;
   opacity: 0.0;
+}
+
+.header {
+  position: sticky;
+  top: 0px;
+  z-index: 9999;
+}
+
+.row-header {
+  position: sticky;
+  left: 0px;
+  z-index: 9999;
 }
 
