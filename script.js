@@ -558,11 +558,11 @@ let app = createApp({
         this.getDef(irow, -1).height = this.getDef(irow, -1).height + diffY;
       },
       eventCellMousedown(event, irow, icol) {
-        console.log(event);
+        //console.log(event);
         this.rangeStart = { row: irow, col: icol };
       },
       eventCellMousemove(event, irow, icol) {
-        console.log(event);
+        //console.log(event);
         if(this.rangeStart) {
           this.row = irow;
           this.col = icol;
@@ -571,7 +571,7 @@ let app = createApp({
         }
       },
       eventCellMouseup(event, irow, icol) {
-        console.log(event);
+        //console.log(event);
         if(this.rangeStart) {
           this.row = irow;
           this.col = icol;
