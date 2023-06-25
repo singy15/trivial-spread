@@ -175,10 +175,14 @@ let nanospread = {
         left: "0px",
         /*fontFamily: "monospace",*/
         fontSize: "12px",
+        // lineHeight: this.defs[irow+1][0].height.toString() + 'px',
+        lineHeight: "12px",
+        textWrap: 'nowrap',
+        whiteSpace: 'pre',
+        // whitespace
         width: this.defs[0][icol+1].width.toString() + 'px',
         height: this.defs[irow+1][0].height.toString() + 'px',
         textAlign: (this.defs[irow+1][icol+1].textAlign)? this.defs[irow+1][icol+1].textAlign : 'left',
-        lineHeight: this.defs[irow+1][0].height.toString() + 'px',
       };
 
       if(this.rangeRow != null && this.rangeCol != null) {
@@ -662,10 +666,16 @@ let nanospread = {
         @mouseup="eventCellMouseup($event, irow, icol)"
         >
 
-      <span :style="displayStyle(irow, icol)" 
+      <div :style="displayStyle(irow, icol)" 
            v-if="!isEditing(irow,icol)">
-        {{ cell }}
-      </span>
+           <div v-if="(this.getDef(-1,icol).formatter)"
+              v-html="this.getDef(-1,icol).formatter(irow,icol,data[irow][icol],this.getDef(-1,icol))">
+           </div>
+           <div v-if="!(this.getDef(-1,icol).formatter) && (this.getDef(-1,icol).columnFormatter)"
+              v-html="this.getDef(-1,icol).columnFormatter(irow,icol,data[irow][icol],this.getDef(-1,icol))">
+           </div>
+           <div v-if="!(this.getDef(-1,icol).formatter) && !(this.getDef(-1,icol).columnFormatter)">{{ cell }}</div>
+      </div>
       <textarea 
            ref="textarea"
            @mousedown="eventMousedown(cell, irow, icol, $event)"
