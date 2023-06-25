@@ -2,8 +2,8 @@
 
 let defaults = {
   defLeftTop : { height: 20, width: 50, textAlign: 'center', text: '' },
-  defColHeader : { height: 20, width: 100, textAlign: 'left', text: '' },
-  defRowHeader : { height: 20, text: '' },
+  defColHeader : { width: 100, textAlign: 'center', text: '' },
+  defRowHeader : { height: 20, text: '', textAlign: 'center' },
   defData : {},
 };
 
@@ -30,7 +30,8 @@ let nanospread = {
       dragend : null,
       clipboard : false,
       clipboardContents : null,
-      rangeStart : null
+      rangeStart : null,
+      autodef : true,
     };
   },
   computed: { 
@@ -148,11 +149,6 @@ let nanospread = {
           style.backgroundColor = "#f0f8ff";
         }
       }
-      // this.selection().map(x => {
-      //   if((x.row === irow) && (x.col === icol)) {
-      //     style.backgroundColor = "#f0f8ff";
-      //   }
-      // });
 
       /* Set style by columnStyler */
       if(this.defs[0][icol+1].columnStyler) {
@@ -499,9 +495,15 @@ let nanospread = {
     appendRow(data) {
       this.insertRow(this.data.length, data);
     },
-    setJson(json) {
+    setJson(json, opts) {
       this.data = [];
-      this.defs = this.defs.slice(0, this.defs.length - 1);
+
+      if(opts && opts.autodef && json.length > 0) {
+        this.defs = this.createDefFromJson(json);
+      } else {
+        this.defs = [this.defs[0]];
+      }
+
       let keys = this.defs[0].slice(1).map(x => x.propertyName);
 
       for(let i = 0; i < json.length; i++) {
@@ -571,82 +573,42 @@ let nanospread = {
         this.rangeCol = this.rangeStart.col;
         this.rangeStart = null;
       }
+    },
+    setDefs(defs) {
+      this.defs = defs;
+    },
+    setColumnDefs(columnDefs) {
+      this.defs = [
+        [
+          ...(columnDefs.map((d,i) => {
+            if(i === 0) {
+              return Object.assign({}, defaults.defLeftTop, d);
+            } else {
+              return Object.assign({}, defaults.defColHeader,d);
+            }
+          }))
+        ]
+      ];
+    },
+    createDefFromJson(json) {
+      return [
+        [
+          Object.assign({}, defaults.defLeftTop),
+          ...Object.keys(json[0]).map(k => {
+            return Object.assign({}, defaults.defColHeader,{
+              propertyName:k,
+            });
+          })
+        ]
+      ];
     }
   },
-  mounted() { 
-    // let data = [
-    //   [ 1,     "データ型の維持",                               true ],
-    //   [ 2,     "日付、ドロップダウンに対応",                   false ],
-    //   [ 3,     "列・行のリサイズ",                             false ],
-    //   [ 4,     "リファクタリング",                             true ],
-    //   [ 5,     "枠線を表示する",                               false ],
-    //   [ 6,     "jsonに対応する",                               false ],
-    //   [ 7,     "行の挿入",                                     true ],
-    //   [ 8,     "フォント変更",                                 true ],
-    //   [ 9,     "boolean直す",                                  false ],
-    //   [ 10,    "Ctrlで複数セル選択(Selectionのモデル見直し)",  false ],
-    //   [ 11,    "データ読み込み時にデータ型の決定",             false ],
-    //   [ 12,    "Enterで行移動",                                false ],
-    //   [ 13,    "フォントサイズの自由化",                       false ],
-    //   [ 14,    "背景色がある場合も枠線が見えるようにする",     false ],
-    //   [ 15,    "ヘッダの固定",                                 false ],
-    // ];
-
-    let json = [
-      { no: 16,  desc: "Shift押しながらセルをクリック",                exp: "範囲選択される", status: false },
-      { no: 2,   desc: "日付、ドロップダウンに対応",                   exp: "", status: false },
-      { no: 3,   desc: "列・行のリサイズ",                             exp: "", status: false },
-      { no: 5,   desc: "枠線を表示する",                               exp: "", status: false },
-      { no: 10,  desc: "Ctrlで複数セル選択(Selectionのモデル見直し)",  exp: "", status: false },
-      { no: 11,  desc: "データ読み込み時にデータ型の決定",             exp: "", status: false },
-      { no: 12,  desc: "Enterで行移動",                                exp: "", status: false },
-      { no: 13,  desc: "フォントサイズの自由化",                       exp: "", status: false },
-      { no: 14,  desc: "背景色がある場合も枠線が見えるようにする",     exp: "", status: false },
-      { no: 15,  desc: "ヘッダの固定",                                 exp: "", status: false },
-    ];
-    // window.json = json;
-
-    // // this.defs = this.createDefaultDef(data);
-
-    // this.data = [];
-
-    this.defs = [
-      [
-        { width: 30, height: 20, },
-        { width: 50, propertyName: "no", text: "no", columnType: "number",
-          columnStyler: (row,col,val,def) => {
-            return { textAlign: 'center' };
-          }
-        },
-        { width: 250, propertyName: "desc", text: "desc", columnType: "string" },
-        { width: 250, propertyName: "exp", text: "exp", columnType: "string" },
-        { width: 50, propertyName: "status", text: "status", columnType: "boolean" ,
-          columnStyler: (row,col,val,def) => {
-            let style = {};
-            if(val) {
-              style.backgroundColor = "#AFA";
-            } else {
-              style.backgroundColor = "#FAA";
-            }
-            style.textAlign = 'center';
-            return style;
-          },
-        }
-      ],
-      [
-        { height: 20, },
-        {  },
-        {  },
-        {  }
-      ],
-    ];
-
-    this.setJson(json);
+  mounted() {
+    
   },
   template: 
 `
-<div>
-  <table :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
+<table :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
   <tr>
     <!-- left top -->
     <td :style="cellStyle(-1, -1)" class="header row-header" style="z-index:10000;">
@@ -672,50 +634,49 @@ let nanospread = {
             @dragend="eventDragendVert(-1,icol,$event)"
             ></span>
     </td>
-    <tr>
-      <tr v-for="(row, irow) in data">
-        <!-- row header -->
-        <td :style="cellStyle(irow, -1)" class="row-header" >
-          <span style="display:inline-block; padding:2px; position:absolute; 
-                       top:0px; left:0px; font-family:monospace;">
-            {{ defs[irow+1][0].text }}
-          </span>
-          <span style="display:inline-block; position:absolute; 
-              left:0px; bottom:0px; height:5px; background-color:transparent;
-              cursor:row-resize;"
-                :style="{width:this.getDef(-1,-1).width.toString()+'px'}"
-              draggable="true"
-              @drag="eventDragHori(irow,-1,$event)"
-              @dragstart="eventDragstartHori(irow,-1,$event)"
-              @dragend="eventDragendHori(irow,-1,$event)"
-              ></span>
-        </td>
-        <!-- data cells -->
-        <td v-for="(cell, icol) in row" 
-            :style="cellStyle(irow, icol)"
-            :class="cellClass(irow, icol)"
-            @click="eventClick(cell, irow, icol, $event)"
-            @mousedown="eventCellMousedown($event, irow, icol)"
-            @mousemove="eventCellMousemove($event, irow, icol)"
-            @mouseup="eventCellMouseup($event, irow, icol)"
-            >
+  </tr>
+  <tr v-for="(row, irow) in data">
+    <!-- row header -->
+    <td :style="cellStyle(irow, -1)" class="row-header" >
+      <span style="display:inline-block; padding:2px; position:absolute; 
+                   top:0px; left:0px; font-family:monospace;">
+        {{ defs[irow+1][0].text }}
+      </span>
+      <span style="display:inline-block; position:absolute; 
+          left:0px; bottom:0px; height:5px; background-color:transparent;
+          cursor:row-resize;"
+            :style="{width:this.getDef(-1,-1).width.toString()+'px'}"
+          draggable="true"
+          @drag="eventDragHori(irow,-1,$event)"
+          @dragstart="eventDragstartHori(irow,-1,$event)"
+          @dragend="eventDragendHori(irow,-1,$event)"
+          ></span>
+    </td>
+    <!-- data cells -->
+    <td v-for="(cell, icol) in row" 
+        :style="cellStyle(irow, icol)"
+        :class="cellClass(irow, icol)"
+        @click="eventClick(cell, irow, icol, $event)"
+        @mousedown="eventCellMousedown($event, irow, icol)"
+        @mousemove="eventCellMousemove($event, irow, icol)"
+        @mouseup="eventCellMouseup($event, irow, icol)"
+        >
 
-          <span :style="displayStyle(irow, icol)" 
-               v-if="!isEditing(irow,icol)">
-            {{ cell }}
-          </span>
-          <textarea 
-               ref="textarea"
-               @mousedown="eventMousedown(cell, irow, icol, $event)"
-               @keydown="eventKeydown(cell, irow, icol, $event)"
-               :style="textareaStyle(irow, icol)"
-               spellcheck="false"
-               :value="data[irow][icol]"
-               >{{ cell }}</textarea>
-        </td>
-      </tr>
+      <span :style="displayStyle(irow, icol)" 
+           v-if="!isEditing(irow,icol)">
+        {{ cell }}
+      </span>
+      <textarea 
+           ref="textarea"
+           @mousedown="eventMousedown(cell, irow, icol, $event)"
+           @keydown="eventKeydown(cell, irow, icol, $event)"
+           :style="textareaStyle(irow, icol)"
+           spellcheck="false"
+           :value="data[irow][icol]"
+           >{{ cell }}</textarea>
+    </td>
+  </tr>
 </table>
-</div>
 `
 };
 

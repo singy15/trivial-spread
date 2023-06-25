@@ -5,80 +5,11 @@
   </head>
   <body>
     <div id="app">
-      <div style="width:800px;height:600px;overflow:scroll;">
-        <table :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
-        <tr>
-          <!-- left top -->
-          <td :style="cellStyle(-1, -1)" class="header row-header" style="z-index:10000;">
-            <span style="display:inline-block; padding:2px; 
-                         position:absolute; top:0px; left:0px; font-size:12px;">
-              {{ defs[0][0].text }}
-            </span>
-          </td>
-          <!-- col header -->
-          <td v-for="(cell, icol) in defs[0].slice(1)" 
-              :style="cellStyle(-1, icol)" class="header" >
-              <span style="display:inline-block; padding:2px; 
-                           position:absolute; top:0px; left:0px; font-size:12px;">
-                {{ defs[0][icol+1].text }}
-              </span>
-              <span style="display:inline-block; position:absolute; 
-                  right:0px; top:0px; width:5px; background-color:transparent;
-                  cursor:col-resize;"
-                    :style="{height:this.getDef(-1,-1).height.toString()+'px'}"
-                  draggable="true"
-                  @drag="eventDragVert(-1,icol,$event)"
-                  @dragstart="eventDragstartVert(-1,icol,$event)"
-                  @dragend="eventDragendVert(-1,icol,$event)"
-                  ></span>
-          </td>
-          <tr>
-            <tr v-for="(row, irow) in data">
-              <!-- row header -->
-              <td :style="cellStyle(irow, -1)" class="row-header" >
-                <span style="display:inline-block; padding:2px; position:absolute; 
-                             top:0px; left:0px; font-family:monospace;">
-                  {{ defs[irow+1][0].text }}
-                </span>
-                <span style="display:inline-block; position:absolute; 
-                    left:0px; bottom:0px; height:5px; background-color:transparent;
-                    cursor:row-resize;"
-                      :style="{width:this.getDef(-1,-1).width.toString()+'px'}"
-                    draggable="true"
-                    @drag="eventDragHori(irow,-1,$event)"
-                    @dragstart="eventDragstartHori(irow,-1,$event)"
-                    @dragend="eventDragendHori(irow,-1,$event)"
-                    ></span>
-              </td>
-              <!-- data cells -->
-              <td v-for="(cell, icol) in row" 
-                  :style="cellStyle(irow, icol)"
-                  :class="cellClass(irow, icol)"
-                  @click="eventClick(cell, irow, icol, $event)"
-                  @mousedown="eventCellMousedown($event, irow, icol)"
-                  @mousemove="eventCellMousemove($event, irow, icol)"
-                  @mouseup="eventCellMouseup($event, irow, icol)"
-                  >
-
-                <span :style="displayStyle(irow, icol)" 
-                     v-if="!isEditing(irow,icol)">
-                  {{ cell }}
-                </span>
-                <textarea 
-                     ref="textarea"
-                     @mousedown="eventMousedown(cell, irow, icol, $event)"
-                     @keydown="eventKeydown(cell, irow, icol, $event)"
-                     :style="textareaStyle(irow, icol)"
-                     spellcheck="false"
-                     :value="data[irow][icol]"
-                     >{{ cell }}</textarea>
-              </td>
-            </tr>
-      </table>
-      </div>
+      <nanospread ref="spread"></nanospread>
     </div>
   </body>
   <script src="./vue.global.js"></script>
+  <script src="./nanospread.js"></script>
   <script src="./script.js"></script>
 </html>
 
