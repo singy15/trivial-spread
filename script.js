@@ -650,35 +650,6 @@ let app = createApp({
     ];
 
     this.setJson(json);
-
-    // this.defs[0][1].width = 50;
-    // this.defs[0][1].columnStyler = (row, col, val, def) => {
-    //   return {
-    //     textAlign: "center"
-    //   }
-    // };
-    // this.defs[0][1].columnType = 'number';
-    // this.defs[0][1].propertyName = "no";
-
-    // this.defs[0][2].width = 400;
-    // this.defs[0][2].columnType = 'string';
-    // this.defs[0][2].propertyName = "desc";
-
-    // this.defs[0][3].width = 100;
-    // this.defs[0][3].columnType = 'boolean';
-    // this.defs[0][3].columnStyler = (row,col,val,def) => {
-    //   let style = {};
-    //   if(val) {
-    //     style.backgroundColor = "#AFA";
-    //   } else {
-    //     style.backgroundColor = "#FAA";
-    //   }
-    //   return style;
-    // };
-    // this.defs[0][3].propertyName = "status";
-
-    // this.data = data;
-   
   }
 }).mount('#app');
 

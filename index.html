@@ -60,11 +60,6 @@
                   @mouseup="eventCellMouseup($event, irow, icol)"
                   >
 
-                  <!-- @dblclick.prevent="onDblClick(cell, irow, icol, $event)" -->
-                <!-- :readonly="(editing && editing.row === irow && editing.col === icol)? null : 'true'"  -->
-                <!-- @select="onSelect(cell, irow, icol, $event)" -->
-                <!-- v-model="data[irow][icol]" -->
-                <!-- :class="(this.isEditing(irow,icol))? 'double' : ''" -->
                 <span :style="displayStyle(irow, icol)" 
                      v-if="!isEditing(irow,icol)">
                   {{ cell }}
