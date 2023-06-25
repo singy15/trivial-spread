@@ -8,6 +8,15 @@ function saveStorage(data) {
   localStorage.setItem("/nanospread/data", JSON.stringify(app.$refs.spread.getJson()));
 }
 
+function createElementFromString(html) {
+  let el = (new DOMParser()).parseFromString(html,"text/html").body.children[0];
+  return el;
+}
+
+function clickChk(irow, icol, id) {
+  app.$refs.spread.data[irow][icol] = document.querySelector("#" + id).checked;
+}
+
 let app = createApp({
   components: {
     "nanospread" : nanospread
@@ -30,11 +39,22 @@ let app = createApp({
       { width: 50, propertyName: "done", text: "done", 
         columnStyler: () => { return { textAlign: "center"}; },
         columnType: "boolean",
+        // columnFormatter: (row,col,val,def) => {
+        //   if(val) {
+        //     return `<input type="checkbox" checked/>`;
+        //   } else {
+        //     return `<input type="checkbox"/>`;
+        //   }
+        // },
         columnFormatter: (row,col,val,def) => {
-          if(val) {
-            return `<input type="checkbox" checked/>`;
-          } else {
-            return `<input type="checkbox"/>`;
+          return '';
+        },
+        columnEditor: {
+          template: (row, col, val, def) => {
+            return `<input type="checkbox" id="chk-${row}-${col}" ${(val)? 'checked' : ''} onclick="clickChk(${row}, ${col}, 'chk-${row}-${col}')">`;
+          },
+          containerStyle: (row, col, val, def) => {
+            return { textAlign: 'center' };
           }
         }
       },

@@ -115,6 +115,20 @@ let nanospread = {
 
       return style;
     },
+    baseStyle(irow, icol) {
+      let style = {
+        height : (this.getDef(irow,-1).height).toString() + "px",
+        width : (this.getDef(-1,icol).width).toString() + "px",
+        position : "absolute",
+        top : "0px",
+        left : "0px",
+        fontFamily: "inherit",
+        fontSize: "12px",
+        lineHeight: "12px", //(this.getDef(irow,-1).height).toString() + "px",
+      };
+
+      return style;
+    },
     textareaStyle(irow, icol) {
       let style = {
         height : (this.getDef(irow,-1).height).toString() + "px",
@@ -676,8 +690,11 @@ let nanospread = {
            </div>
            <div v-if="!(this.getDef(-1,icol).formatter) && !(this.getDef(-1,icol).columnFormatter)">{{ cell }}</div>
       </div>
+      <div :style="Object.assign(baseStyle(irow, icol),this.getDef(-1,icol).columnEditor.containerStyle(irow,icol,data[irow][icol],this.getDef(-1,icol)))" v-if="(this.getDef(-1,icol).columnEditor)"
+          v-html="this.getDef(-1,icol).columnEditor.template(irow,icol,data[irow][icol],this.getDef(-1,icol))"></div>
       <textarea 
            ref="textarea"
+           v-show="!(this.getDef(-1,icol).columnEditor)"
            @mousedown="eventMousedown(cell, irow, icol, $event)"
            @keydown="eventKeydown(cell, irow, icol, $event)"
            :style="textareaStyle(irow, icol)"
