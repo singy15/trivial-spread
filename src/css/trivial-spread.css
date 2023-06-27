@@ -3,12 +3,14 @@
 
 .trivial-spread * {
   box-sizing: border-box;
+  padding: 0px;
+  margin: 0px;
 }
 
 table.trivial-spread {
   box-sizing: border-box;
   border-collapse: separate;
-  border-spacing: 1;
+  border-spacing: 1 !important;
   table-layout: fixed;
 }
 
@@ -18,7 +20,7 @@ table.trivial-spread {
   border-right: solid 1px #CCC;
   border-bottom: solid 1px #CCC;
   width: 100px;
-  height: 10px;
+  /*height: 10px;*/
   user-select: none;
   overflow: hidden;
 }
@@ -57,6 +59,8 @@ table.trivial-spread {
   overflow: hidden;
   white-space: nowrap;
   text-wrap: nowrap;
+  padding: 2px;
+  height: 100%;
 }
 
 .trivial-spread textarea.inputarea {

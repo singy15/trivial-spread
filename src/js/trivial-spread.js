@@ -4,7 +4,7 @@ import '../css/trivial-spread.css';
 let defaults = {
   defLeftTop : { height: 30, width: 50, textAlign: 'center', verticalAlign: 'top', text: '' },
   defColHeader : { width: 100, textAlign: 'center', text: '' },
-  defRowHeader : { height: 20, text: '', textAlign: 'center' },
+  defRowHeader : { height: -1, text: '', textAlign: 'center', minHeight: 20 },
   defData : {},
 };
 
@@ -55,7 +55,7 @@ let trivialSpread = {
     getDef(irow,icol) {
       if(((irow + 1) >= this.defs.length)) {
         if(icol === 0) {
-          return { height: 20 };
+          return { height: -1 };
         } else {
           return { width: 100 };
         }
@@ -64,9 +64,9 @@ let trivialSpread = {
       return this.defs[irow+1][icol+1];
     },
     createDefaultDef(data) {
-      let defaultLeftTop = { height: 20, width: 50, textAlign: 'center', text: '' };
-      let defaultColHeader = { height: 20, width: 100, textAlign: 'left', text: '' };
-      let defaultRowHeader = { height: 20, text: '' };
+      let defaultLeftTop = { height: -1, width: 50, textAlign: 'center', text: '' };
+      let defaultColHeader = { height: -1, width: 100, textAlign: 'left', text: '' };
+      let defaultRowHeader = { height: -1, text: '' };
       let defaultData = {};
 
       let defs = [];
@@ -107,36 +107,45 @@ let trivialSpread = {
     cellStyle(irow, icol) {
       let style = {};
 
-      style.height = (this.getDef(irow,-1).height).toString() + "px";
+      // style.height = (this.getDef(irow,-1).height).toString() + "px";
       style.width = (this.getDef(-1,icol).width).toString() + "px";
       style.verticalAlign = "middle";
       style.textAlign = "left";
       style.color = "#222";
       // style.lineHeight = (this.getDef(irow,-1).height).toString() + "px";
+      style.position = "relative";
 
       if(irow === (-1) || icol === (-1)) {
         style.backgroundColor = "#f0f0f0";
+      }
+
+      if(this.defs[irow+1][0].height >= 0) {
+        style.height = this.defs[irow+1][0].height.toString() + 'px';
+      } else {
+        style.minHeight = defaults.defRowHeader.minHeight.toString() + 'px';
       }
 
       return style;
     },
     baseStyle(irow, icol) {
       let style = {
-        height : (this.getDef(irow,-1).height).toString() + "px",
+        // height : (this.getDef(irow,-1).height).toString() + "px",
         width : (this.getDef(-1,icol).width).toString() + "px",
-        position : "absolute",
+        // position : "absolute",
         top : "0px",
         left : "0px",
         fontFamily: "inherit",
         fontSize: "12px",
         lineHeight: "12px", //(this.getDef(irow,-1).height).toString() + "px",
+        position: "absolute",
+        minHeight: defaults.defRowHeader.minHeight.toString() + 'px',
       };
 
       return style;
     },
     textareaStyle(irow, icol) {
       let style = {
-        height : (this.getDef(irow,-1).height).toString() + "px",
+        // height : "100%", //(this.getDef(irow,-1).height).toString() + "px",
         width : (this.getDef(-1,icol).width).toString() + "px",
         position : "absolute",
         top : "0px",
@@ -190,7 +199,7 @@ let trivialSpread = {
       let style = {
         display: "inline-block",
         padding: "2px",
-        position: "absolute",
+        // position: "absolute",
         top: "0px",
         left: "0px",
         /*fontFamily: "monospace",*/
@@ -198,12 +207,21 @@ let trivialSpread = {
         // lineHeight: this.defs[irow+1][0].height.toString() + 'px',
         lineHeight: "12px",
         // textWrap: 'nowrap',
-        // whiteSpace: 'pre',
+        whiteSpace: 'break-spaces',
         // whitespace
         width: this.defs[0][icol+1].width.toString() + 'px',
-        height: this.defs[irow+1][0].height.toString() + 'px',
+        // height: this.defs[irow+1][0].height.toString() + 'px',
+        minHeight: defaults.defRowHeader.minHeight.toString() + 'px',
         textAlign: (this.defs[irow+1][icol+1].textAlign)? this.defs[irow+1][icol+1].textAlign : 'left',
       };
+
+      // if(this.defs[irow+1][0].height >= 0) {
+      //   style.height = this.defs[irow+1][0].height.toString() + 'px';
+      // }
+
+      if(this.isEditing(irow,icol)) {
+        style.visibility = "hidden";
+      }
 
       if(this.rangeRow != null && this.rangeCol != null) {
         let rRange = [this.row,this.rangeRow].sort();
@@ -516,7 +534,7 @@ let trivialSpread = {
       return this.$refs.textarea[this.countColumns * irow + icol];
     },
     _insertRow(before, data) {
-      let defaultRowHeader = { height: 20, text: '' };
+      let defaultRowHeader = { height: -1, text: '' };
       let defaultData = {};
 
       this.defs.splice(before, 0, [
@@ -562,7 +580,7 @@ let trivialSpread = {
 
       for(let i = 0; i < json.length; i++) {
         this.defs.push([
-          { height:20 },
+          { height: -1 },
           ...(keys.map(k => { return {}; }))
         ]);
       }
@@ -690,11 +708,11 @@ let trivialSpread = {
   <tr v-for="(row, irow) in data">
     <!-- row header -->
     <td :style="cellStyle(irow, -1)" class="row-header" >
-      <span style="display:inline-block; padding:2px; position:absolute; 
+      <span style="display:inline-block; padding:2px;
                    top:0px; left:0px; font-family:monospace;">
         {{ defs[irow+1][0].text }}
       </span>
-      <span style="display:inline-block; position:absolute; 
+      <span style="display:inline-block; position:absolute;
           left:0px; bottom:0px; height:5px; background-color:transparent;
           cursor:row-resize;"
             :style="{width:this.getDef(-1,-1).width.toString()+'px'}"
@@ -714,8 +732,7 @@ let trivialSpread = {
         @mouseup="eventCellMouseup($event, irow, icol)"
         >
 
-      <div :style="displayStyle(irow, icol)" 
-           v-if="!isEditing(irow,icol)">
+      <div :style="displayStyle(irow, icol)" >
            <div v-if="(this.getDef(-1,icol).formatter)"
               v-html="this.getDef(-1,icol).formatter(irow,icol,data[irow][icol],this.getDef(-1,icol))">
            </div>
