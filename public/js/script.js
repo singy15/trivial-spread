@@ -28,6 +28,9 @@ let app = createApp({
   methods: {
     onDatachanged() {
       console.log("changed");
+    },
+    onSelectcell(data) {
+      console.log("selectcell", data);
     }
   },
   mounted() { 

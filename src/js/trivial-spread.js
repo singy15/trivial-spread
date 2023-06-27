@@ -165,8 +165,8 @@ let trivialSpread = {
         let cRange = [this.col,this.rangeCol].sort();
         if(rRange[0] <= irow && irow <= rRange[1] && cRange[0] <= icol && icol <= cRange[1]
           && !(irow === this.row && icol === this.col)) {
-          //style.backgroundColor = "#f0f8ff";
-          style.backgroundColor = "#005eff";
+          style.backgroundColor = "#f0f8ff";
+          // style.backgroundColor = "#005eff";
         }
       }
 
@@ -197,8 +197,8 @@ let trivialSpread = {
         fontSize: "12px",
         // lineHeight: this.defs[irow+1][0].height.toString() + 'px',
         lineHeight: "12px",
-        textWrap: 'nowrap',
-        whiteSpace: 'pre',
+        // textWrap: 'nowrap',
+        // whiteSpace: 'pre',
         // whitespace
         width: this.defs[0][icol+1].width.toString() + 'px',
         height: this.defs[irow+1][0].height.toString() + 'px',
@@ -323,7 +323,8 @@ let trivialSpread = {
 
         if(event.keyCode === 13 && event.shiftKey === false && event.ctrlKey === false
           && this.row === (this.countRows - 1)) {
-          this.appendRow();
+          this._appendRow();
+          this.emitDatachanged();
         }
 
         if(event.keyCode === 13 && event.shiftKey === false && event.ctrlKey === false) {
@@ -391,6 +392,9 @@ let trivialSpread = {
     emitDatachanged() {
       this.$emit("datachanged",null);
     },
+    emitSelectcell() {
+      this.$emit("selectcell",{ row: this.row, col: this.col});
+    },
     endEdit() {
       if(this.editing != null) {
         let val = this.textarea(this.editing.row, this.editing.col).value;
@@ -450,6 +454,8 @@ let trivialSpread = {
       if(textarea) {
         textarea.focus();
       }
+
+      this.emitSelectcell();
     },
     moveCursor(row,col, areaSelecting = false) {
       let nrow = this.row + row;
@@ -509,7 +515,7 @@ let trivialSpread = {
     textarea(irow,icol) {
       return this.$refs.textarea[this.countColumns * irow + icol];
     },
-    insertRow(before, data) {
+    _insertRow(before, data) {
       let defaultRowHeader = { height: 20, text: '' };
       let defaultData = {};
 
@@ -524,8 +530,24 @@ let trivialSpread = {
         return null;
       }))]);
     },
+    _appendRow(data) {
+      this._insertRow(this.data.length, data);
+    },
+    _deleteRow(index, count = 1) {
+      this.data.splice(index, count);
+      this.defs.splice(index + 1, count);
+    },
+    deleteRow(index, count = 1) {
+      this._deleteRow(index, count);
+      this.emitDatachanged();
+    },
     appendRow(data) {
-      this.insertRow(this.data.length, data);
+      this._appendRow(data);
+      this.emitDatachanged();
+    },
+    insertRow(before, data) {
+      this._insertRow(before, data);
+      this.emitDatachanged();
     },
     setJson(json, opts) {
       this.data = [];
