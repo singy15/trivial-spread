@@ -10,7 +10,7 @@
 table.trivial-spread {
   box-sizing: border-box;
   border-collapse: separate;
-  border-spacing: 1 !important;
+  border-spacing: 1px;
   table-layout: fixed;
 }
 

@@ -250,11 +250,6 @@ let trivialSpread = {
       return style;
     },
     eventClick(cell, irow, icol, event) {
-      // this.row = irow;
-      // this.col = icol;
-      // if(this.editing && this.editing.row !== irow && this.editing.col !== icol) {
-      //   this.editing = null;
-      // }
       this.selectCell(irow,icol, event.shiftKey);
     },
     cellClass(irow, icol) {
@@ -471,7 +466,7 @@ let trivialSpread = {
         || icol < 0 || icol >= this.countColumns) { return; }
       this.row = irow;
       this.col = icol;
-      if(areaSelecting === false) {
+      if(areaSelecting) {
         this.rangeRow = irow;
         this.rangeCol = icol;
       }
@@ -631,11 +626,11 @@ let trivialSpread = {
       this.getDef(irow, -1).height = this.getDef(irow, -1).height + diffY;
     },
     eventCellMousedown(event, irow, icol) {
-      //console.log(event);
+      console.log(event);
       this.rangeStart = { row: irow, col: icol };
     },
     eventCellMousemove(event, irow, icol) {
-      //console.log(event);
+      console.log(event);
       if(this.rangeStart) {
         this.row = irow;
         this.col = icol;
@@ -644,7 +639,7 @@ let trivialSpread = {
       }
     },
     eventCellMouseup(event, irow, icol) {
-      //console.log(event);
+      console.log(event);
       if(this.rangeStart) {
         this.row = irow;
         this.col = icol;
