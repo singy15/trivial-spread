@@ -61,9 +61,9 @@ let app = createApp({
     ]);
     this.$refs.spread.setJson(
       [
-        { id: 1, desc: "formatterに対応", done: false },
-        { id: 2, desc: "", done: false },
-        { id: 3, desc: "", done: false },
+        { id: 1, desc: "formatterに対応", done: true },
+        { id: 2, desc: "editorに対応", done: true },
+        { id: 3, desc: "columnEditorのリファクタリング", done: false },
         { id: 4, desc: "", done: false },
       ],
       {

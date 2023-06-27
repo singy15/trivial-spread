@@ -1,7 +1,7 @@
 // nanospread
 
 let defaults = {
-  defLeftTop : { height: 20, width: 50, textAlign: 'center', text: '' },
+  defLeftTop : { height: 30, width: 50, textAlign: 'center', verticalAlign: 'top', text: '' },
   defColHeader : { width: 100, textAlign: 'center', text: '' },
   defRowHeader : { height: 20, text: '', textAlign: 'center' },
   defData : {},
@@ -108,9 +108,13 @@ let nanospread = {
 
       style.height = (this.getDef(irow,-1).height).toString() + "px";
       style.width = (this.getDef(-1,icol).width).toString() + "px";
+      style.verticalAlign = "middle";
+      style.textAlign = "left";
+      style.color = "#222";
+      // style.lineHeight = (this.getDef(irow,-1).height).toString() + "px";
 
       if(irow === (-1) || icol === (-1)) {
-        style.backgroundColor = "#EEE";
+        style.backgroundColor = "#f0f0f0";
       }
 
       return style;
@@ -160,7 +164,8 @@ let nanospread = {
         let cRange = [this.col,this.rangeCol].sort();
         if(rRange[0] <= irow && irow <= rRange[1] && cRange[0] <= icol && icol <= cRange[1]
           && !(irow === this.row && icol === this.col)) {
-          style.backgroundColor = "#f0f8ff";
+          //style.backgroundColor = "#f0f8ff";
+          style.backgroundColor = "#005eff";
         }
       }
 
@@ -205,6 +210,7 @@ let nanospread = {
         if(rRange[0] <= irow && irow <= rRange[1] && cRange[0] <= icol && icol <= cRange[1]
           && !(irow === this.row && icol === this.col)) {
           style.backgroundColor = "#f0f8ff";
+          //style.backgroundColor = "#005eff";
         }
       }
 
@@ -626,20 +632,18 @@ let nanospread = {
   },
   template: 
 `
-<table :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
+<table class="ns-nanospread" :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
   <tr>
     <!-- left top -->
     <td :style="cellStyle(-1, -1)" class="header row-header" style="z-index:10000;">
-      <span style="display:inline-block; padding:2px; 
-                   position:absolute; top:0px; left:0px; font-size:12px;">
+      <span style="display:inline-block; font-size:12px;">
         {{ defs[0][0].text }}
       </span>
     </td>
     <!-- col header -->
     <td v-for="(cell, icol) in defs[0].slice(1)" 
         :style="cellStyle(-1, icol)" class="header" >
-        <span style="display:inline-block; padding:2px; 
-                     position:absolute; top:0px; left:0px; font-size:12px;">
+        <span style="display:inline-block; font-size:12px;">
           {{ defs[0][icol+1].text }}
         </span>
         <span style="display:inline-block; position:absolute; 
