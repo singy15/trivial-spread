@@ -25,6 +25,11 @@ let app = createApp({
     return { 
     };
   },
+  methods: {
+    onDatachanged() {
+      console.log("changed");
+    }
+  },
   mounted() { 
     this.$refs.spread.setColumnDefs([
       { width: 60 },

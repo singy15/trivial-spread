@@ -343,6 +343,7 @@ let trivialSpread = {
           this.selection().map(x => {
             this.setValue(x.row, x.col, null);
           });
+          this.emitDatachanged();
         }
 
         // Paste : Ctrl + V
@@ -352,12 +353,14 @@ let trivialSpread = {
             this.selection().map(x => {
               this.setValue(x.row, x.col, d[0][0]);
             });
+            this.emitDatachanged();
           } else {
             for(let r = 0; r < d.length; r++) {
               for(let c = 0; c < d[r].length; c++) {
                 this.setValue(this.row + r, this.col + c, d[r][c]);
               }
             }
+            this.emitDatachanged();
           }
         }
 
@@ -384,6 +387,9 @@ let trivialSpread = {
         this.data[irow][icol] = "";
       }
       this.editing = { row : irow, col : icol };
+    },
+    emitDatachanged() {
+      this.$emit("datachanged",null);
     },
     endEdit() {
       if(this.editing != null) {
@@ -420,6 +426,7 @@ let trivialSpread = {
         this.valueBeforeEdit = null;
         this.typeBeforeEdit = null;
         this.editing = null;
+        this.emitDatachanged();
       }
     },
     cancelEdit() {
