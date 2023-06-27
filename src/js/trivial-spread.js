@@ -383,6 +383,13 @@ let trivialSpread = {
           }
         }
 
+        // Start editing
+        if(event.keyCode === 13 && event.shiftKey === true) {
+          event.preventDefault();
+          this.startEdit(this.row,this.col);
+          return;
+        }
+
         event.preventDefault();
       }
     },
