@@ -1,11 +1,11 @@
 const { createApp } = Vue;
 
 function loadStorage() {
-  app.$refs.spread.setJson(JSON.parse(localStorage.getItem("/nanospread/data")), {autodef:true});
+  app.$refs.spread.setJson(JSON.parse(localStorage.getItem("/trivial-spread/data")), {autodef:true});
 }
 
 function saveStorage(data) {
-  localStorage.setItem("/nanospread/data", JSON.stringify(app.$refs.spread.getJson()));
+  localStorage.setItem("/trivial-spread/data", JSON.stringify(app.$refs.spread.getJson()));
 }
 
 function createElementFromString(html) {
@@ -19,7 +19,7 @@ function clickChk(irow, icol, id) {
 
 let app = createApp({
   components: {
-    "nanospread" : nanospread
+    "trivial-spread" : trivialSpread
   },
   data() {
     return { 

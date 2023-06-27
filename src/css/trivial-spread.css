@@ -1,0 +1,78 @@
+.trivial-spread {
+}
+
+.trivial-spread * {
+  box-sizing: border-box;
+}
+
+table.trivial-spread {
+  box-sizing: border-box;
+  border-collapse: separate;
+  border-spacing: 1;
+  table-layout: fixed;
+}
+
+.trivial-spread td {
+  box-sizing: border-box;
+  position: relative;
+  border-right: solid 1px #CCC;
+  border-bottom: solid 1px #CCC;
+  width: 100px;
+  height: 10px;
+  user-select: none;
+  overflow: hidden;
+}
+
+.trivial-spread td.double::after {
+  box-sizing: border-box;
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  right: -1px;
+  border: solid 3px #4b89ff;
+  user-select: none;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.trivial-spread td:first-child {
+  /* border-left: solid 1px #BBB; */
+}
+
+.trivial-spread tr:first-child td {
+  /* border-top: solid 1px #BBB; */
+}
+
+.trivial-spread textarea {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  outline: none;
+  border: none;
+  resize: none;
+  cursor: inherit;
+  line-height: 1.0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+.trivial-spread textarea.inputarea {
+  caret-color: transparent;
+  opacity: 0.0;
+}
+
+.trivial-spread .header {
+  position: sticky;
+  top: 0px;
+  z-index: 9999;
+}
+
+.trivial-spread .row-header {
+  position: sticky;
+  left: 0px;
+  z-index: 9999;
+}
+

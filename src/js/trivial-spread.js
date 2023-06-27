@@ -1,4 +1,5 @@
-// nanospread
+import '../css/trivial-spread.css';
+
 
 let defaults = {
   defLeftTop : { height: 30, width: 50, textAlign: 'center', verticalAlign: 'top', text: '' },
@@ -7,7 +8,7 @@ let defaults = {
   defData : {},
 };
 
-let nanospread = {
+let trivialSpread = {
   data() {
     return {
       data : [],
@@ -632,7 +633,7 @@ let nanospread = {
   },
   template: 
 `
-<table class="ns-nanospread" :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
+<table class="trivial-spread" :style="{ width: defs[0].reduce((m,x) => { return m+x.width; }, 0).toString() + 'px' }" >
   <tr>
     <!-- left top -->
     <td :style="cellStyle(-1, -1)" class="header row-header" style="z-index:10000;">
@@ -711,5 +712,5 @@ let nanospread = {
 `
 };
 
-window.nanospread = nanospread;
+window.trivialSpread = trivialSpread;
 
