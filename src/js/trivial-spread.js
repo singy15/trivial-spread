@@ -125,6 +125,16 @@ let trivialSpread = {
         style.minHeight = defaults.defRowHeader.minHeight.toString() + 'px';
       }
 
+      if(this.rangeRow != null && this.rangeCol != null) {
+        let rRange = [this.row,this.rangeRow].sort();
+        let cRange = [this.col,this.rangeCol].sort();
+        if(rRange[0] <= irow && irow <= rRange[1] && cRange[0] <= icol && icol <= cRange[1]
+          && !(irow === this.row && icol === this.col)) {
+          style.backgroundColor = "#f0f8ff";
+          //style.backgroundColor = "#005eff";
+        }
+      }
+
       return style;
     },
     baseStyle(irow, icol) {
@@ -466,7 +476,7 @@ let trivialSpread = {
         || icol < 0 || icol >= this.countColumns) { return; }
       this.row = irow;
       this.col = icol;
-      if(areaSelecting) {
+      if(!areaSelecting) {
         this.rangeRow = irow;
         this.rangeCol = icol;
       }
@@ -626,11 +636,11 @@ let trivialSpread = {
       this.getDef(irow, -1).height = this.getDef(irow, -1).height + diffY;
     },
     eventCellMousedown(event, irow, icol) {
-      console.log(event);
+      //console.log(event);
       this.rangeStart = { row: irow, col: icol };
     },
     eventCellMousemove(event, irow, icol) {
-      console.log(event);
+      //console.log(event);
       if(this.rangeStart) {
         this.row = irow;
         this.col = icol;
@@ -639,7 +649,7 @@ let trivialSpread = {
       }
     },
     eventCellMouseup(event, irow, icol) {
-      console.log(event);
+      //console.log(event);
       if(this.rangeStart) {
         this.row = irow;
         this.col = icol;
